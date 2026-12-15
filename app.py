@@ -62,6 +62,7 @@ page = st.sidebar.radio(
         "Design Gallery",
         "Cost Estimator",
         "Artisan Products",
+        "Analytics Dashboard",
         "About Moradabad"
     ]
 )
@@ -455,6 +456,58 @@ elif page == "Artisan Products":
         "during the active app session."
     )
 
+
+elif page == "Analytics Dashboard":
+
+    import pandas as pd
+
+    st.title("📊 Artisan Analytics Dashboard")
+
+    products = st.session_state.get(
+        "artisan_products", []
+    )
+
+    if products:
+
+        df = pd.DataFrame(products)
+
+        st.subheader("Product Statistics")
+
+        col1, col2, col3 = st.columns(3)
+
+        col1.metric("Total Products", len(df))
+
+        col2.metric(
+            "Categories",
+            df["category"].nunique()
+        )
+
+        col3.metric(
+            "Average Price",
+            f"₹{df['price'].mean():,.2f}"
+        )
+
+        st.divider()
+
+        st.subheader("Products by Category")
+
+        st.bar_chart(df["category"].value_counts())
+
+        st.subheader("Product Price Comparison")
+
+        st.bar_chart(
+            df.set_index("name")["price"]
+        )
+
+        st.subheader("Complete Product Data")
+
+        st.dataframe(df, use_container_width=True)
+
+    else:
+        st.info(
+            "Please add products in Artisan Products "
+            "to see your analytics."
+        )
 
 elif page == "About Moradabad":
     st.title("About Moradabad")

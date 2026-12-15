@@ -335,9 +335,126 @@ elif page == "Cost Estimator":
         )
 
 
+
 elif page == "Artisan Products":
-    st.title("🏺 Artisan Products")
-    st.write("Your digital product catalogue is coming soon.")
+
+    st.title("🏺 Artisan Product Manager")
+
+    st.write(
+        "Create and manage a digital catalogue "
+        "of handmade brassware products."
+    )
+
+    st.divider()
+
+    # Initialize product storage
+    if "artisan_products" not in st.session_state:
+        st.session_state.artisan_products = []
+
+    st.subheader("➕ Add a New Product")
+
+    with st.form("product_form"):
+
+        product_name = st.text_input(
+            "Product Name"
+        )
+
+        artisan_name = st.text_input(
+            "Artisan Name"
+        )
+
+        category = st.selectbox(
+            "Product Category",
+            [
+                "Decorative",
+                "Kitchenware",
+                "Home Decor",
+                "Religious Items",
+                "Lighting",
+                "Other"
+            ]
+        )
+
+        description = st.text_area(
+            "Product Description"
+        )
+
+        price = st.number_input(
+            "Selling Price (₹)",
+            min_value=0.0,
+            value=500.0,
+            step=50.0
+        )
+
+        submitted = st.form_submit_button(
+            "Add Product"
+        )
+
+        if submitted:
+
+            if product_name.strip() and artisan_name.strip():
+
+                new_product = {
+                    "name": product_name,
+                    "artisan": artisan_name,
+                    "category": category,
+                    "description": description,
+                    "price": price
+                }
+
+                st.session_state.artisan_products.append(
+                    new_product
+                )
+
+                st.success("Product added successfully!")
+
+            else:
+                st.error(
+                    "Please enter both product name and artisan name."
+                )
+
+    st.divider()
+
+    st.subheader("📦 Product Catalogue")
+
+    products = st.session_state.artisan_products
+
+    if products:
+
+        st.write(f"Total Products: {len(products)}")
+
+        for index, product in enumerate(products):
+
+            with st.container(border=True):
+
+                st.subheader(product["name"])
+
+                st.caption(
+                    f"Category: {product['category']}"
+                )
+
+                st.write(
+                    f"Artisan: {product['artisan']}"
+                )
+
+                st.write(product["description"])
+
+                st.metric(
+                    "Selling Price",
+                    f"₹{product['price']:,.2f}"
+                )
+
+    else:
+
+        st.info(
+            "No products added yet. Add your first product above!"
+        )
+
+    st.caption(
+        "Demo version: products are temporarily stored "
+        "during the active app session."
+    )
+
 
 elif page == "About Moradabad":
     st.title("About Moradabad")

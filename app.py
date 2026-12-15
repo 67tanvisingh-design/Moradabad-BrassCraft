@@ -459,7 +459,6 @@ elif page == "Artisan Products":
 
 
 
-elif page == "Analytics Dashboard":
 
     
 elif page == "Analytics Dashboard":

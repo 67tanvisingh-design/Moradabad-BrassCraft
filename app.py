@@ -414,6 +414,7 @@ elif page == "Artisan Products":
 
     st.divider()
 
+    
     st.subheader("📦 Registered Products")
 
     products = database.get_products()
@@ -426,36 +427,172 @@ elif page == "Artisan Products":
 
         for product in products:
 
+            product_id = product[0]
+
             with st.container(border=True):
 
                 st.subheader(product[1])
 
                 st.caption(
-                    f"Product ID: {product[0]}"
+                    f"Product ID: {product_id}"
                 )
 
-                st.write(
-                    f"Artisan: {product[2]}"
-                )
-
-                st.write(
-                    f"Category: {product[3]}"
-                )
-
-                st.write(
-                    product[4]
-                )
+                st.write(f"Artisan: {product[2]}")
+                st.write(f"Category: {product[3]}")
+                st.write(product[4])
 
                 st.metric(
                     "Selling Price",
                     f"₹{product[5]:,.2f}"
                 )
 
+                col1, col2 = st.columns(2)
+
+                with col1:
+                    if st.button(
+                        "✏️ Edit Product",
+                        key=f"edit_{product_id}"
+                    ):
+                        st.session_state["editing_product_id"] = product_id
+                        st.session_state.pop("pending_delete_id", None)
+                        st.rerun()
+
+                with col2:
+                    if st.button(
+                        "🗑️ Delete Product",
+                        key=f"delete_{product_id}"
+                    ):
+                        st.session_state["pending_delete_id"] = product_id
+                        st.session_state.pop("editing_product_id", None)
+                        st.rerun()
+
+                # EDIT PRODUCT FORM
+
+                if st.session_state.get("editing_product_id") == product_id:
+
+                    st.divider()
+                    st.subheader("Edit Product Details")
+
+                    category_options = [
+                        "Decorative",
+                        "Kitchenware",
+                        "Home Decor",
+                        "Religious Items",
+                        "Lighting",
+                        "Other"
+                    ]
+
+                    if product[3] not in category_options:
+                        category_options.append(product[3])
+
+                    with st.form(f"edit_form_{product_id}"):
+
+                        new_name = st.text_input(
+                            "Product Name",
+                            value=product[1]
+                        )
+
+                        new_artisan = st.text_input(
+                            "Artisan Name",
+                            value=product[2]
+                        )
+
+                        new_category = st.selectbox(
+                            "Category",
+                            category_options,
+                            index=category_options.index(product[3])
+                        )
+
+                        new_description = st.text_area(
+                            "Description",
+                            value=product[4] or ""
+                        )
+
+                        new_price = st.number_input(
+                            "Selling Price (₹)",
+                            min_value=0.0,
+                            value=float(product[5]),
+                            step=50.0
+                        )
+
+                        save_changes = st.form_submit_button(
+                            "Save Changes"
+                        )
+
+                        if save_changes:
+
+                            if new_name.strip() and new_artisan.strip():
+
+                                database.update_product(
+                                    product_id,
+                                    new_name,
+                                    new_artisan,
+                                    new_category,
+                                    new_description,
+                                    new_price
+                                )
+
+                                st.session_state.pop(
+                                    "editing_product_id", None
+                                )
+
+                                st.success(
+                                    "Product updated successfully!"
+                                )
+
+                                st.rerun()
+
+                            else:
+                                st.error(
+                                    "Product name and artisan name are required."
+                                )
+
+                # DELETE CONFIRMATION
+
+                if st.session_state.get("pending_delete_id") == product_id:
+
+                    st.warning(
+                        "Are you sure you want to delete this product?"
+                    )
+
+                    confirm_col, cancel_col = st.columns(2)
+
+                    with confirm_col:
+                        if st.button(
+                            "Yes, Delete",
+                            key=f"confirm_delete_{product_id}"
+                        ):
+
+                            database.delete_product(product_id)
+
+                            st.session_state.pop(
+                                "pending_delete_id", None
+                            )
+
+                            st.success(
+                                "Product deleted successfully!"
+                            )
+
+                            st.rerun()
+
+                    with cancel_col:
+                        if st.button(
+                            "Cancel",
+                            key=f"cancel_delete_{product_id}"
+                        ):
+
+                            st.session_state.pop(
+                                "pending_delete_id", None
+                            )
+
+                            st.rerun()
+
     else:
 
         st.info(
             "No products registered yet."
         )
+
 
 
 

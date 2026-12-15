@@ -9,8 +9,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 # Initialize the database
-database
-.create_table()
+database.create_table()
 # Custom styling
 st.markdown("""
 <style>

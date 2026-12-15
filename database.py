@@ -81,3 +81,48 @@ def get_products():
     conn.close()
 
     return products
+# Update an existing product
+def update_product(
+    product_id,
+    product_name,
+    artisan_name,
+    category,
+    description,
+    price
+):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        UPDATE products
+        SET product_name = ?,
+            artisan_name = ?,
+            category = ?,
+            description = ?,
+            price = ?
+        WHERE id = ?
+    """, (
+        product_name,
+        artisan_name,
+        category,
+        description,
+        price,
+        product_id
+    ))
+
+    conn.commit()
+    conn.close()
+
+
+# Delete a product
+def delete_product(product_id):
+    conn = connect_db()
+    cursor = conn.cursor()
+
+    cursor.execute(
+        "DELETE FROM products WHERE id = ?",
+        (product_id,)
+    )
+
+    conn.commit()
+    conn.close()

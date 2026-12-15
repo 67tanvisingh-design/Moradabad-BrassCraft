@@ -113,9 +113,116 @@ if page == "Home":
     )
 
 # Other pages
+
 elif page == "Design Gallery":
-    st.title("🎨 Design Gallery")
-    st.write("Our brassware design collection is coming soon.")
+
+    st.title("🎨 Brassware Design Gallery")
+
+    st.write(
+        "Explore the beauty of Moradabad's traditional "
+        "metal craftsmanship."
+    )
+
+    st.divider()
+
+    products = [
+        {
+            "name": "Engraved Brass Vase",
+            "category": "Decorative",
+            "description": "A beautifully engraved vase featuring floral patterns.",
+            "image": "https://www.dsource.in/sites/default/files/resource/brass-work-moradabad/products/minigallery/3996/20.jpg",
+            "source": "https://www.dsource.in/resource/brass-work-moradabad/products"
+        },
+        {
+            "name": "Traditional Brass Collection",
+            "category": "Decorative",
+            "description": "Traditional Moradabad metalware with intricate detailing.",
+            "image": "https://s7ap1.scene7.com/is/image/incredibleindia/Moradabad-Metal-1-craft-hero?qlt=82&ts=1726641289877",
+            "source": "https://www.incredibleindia.gov.in/en/uttar-pradesh/moradabad-metal-craft"
+        },
+        {
+            "name": "Meena Work Vase",
+            "category": "Enamel Work",
+            "description": "A colourful vase featuring decorative enamel work.",
+            "image": "https://giheritage.com/cdn/shop/files/colourful-green-vase-meena-work-8-inch-h.png?v=1763200166",
+            "source": "https://giheritage.com/products/colourful-green-vase-meena-work-8-inch"
+        },
+        {
+            "name": "Ornamental Brassware",
+            "category": "Decorative",
+            "description": "A collection of ornate brass vessels and trays.",
+            "image": "https://cdn.shopify.com/s/files/1/0686/9437/6495/files/moradabad-metal-craft-make-an-image-about-this-topic_98380140-a69f-42f2-8cde-0aa0225b4f3f.png?v=1769266733",
+            "source": "https://krafteria.com/blogs/news/moradabad-metal-craft"
+        }
+    ]
+
+    search = st.text_input(
+        "🔍 Search products",
+        placeholder="Search for vases, brassware..."
+    )
+
+    categories = ["All"] + sorted(
+        set(item["category"] for item in products)
+    )
+
+    selected_category = st.selectbox(
+        "Filter by category",
+        categories
+    )
+
+    filtered_products = [
+        item for item in products
+        if (
+            search.lower() in item["name"].lower()
+            or search.lower() in item["description"].lower()
+        )
+        and (
+            selected_category == "All"
+            or item["category"] == selected_category
+        )
+    ]
+
+    st.divider()
+
+    st.subheader(
+        f"Explore Products ({len(filtered_products)})"
+    )
+
+    if filtered_products:
+
+        columns = st.columns(2)
+
+        for index, item in enumerate(filtered_products):
+
+            with columns[index % 2]:
+
+                with st.container(border=True):
+
+                    st.image(
+                        item["image"],
+                        use_container_width=True
+                    )
+
+                    st.subheader(item["name"])
+
+                    st.caption(item["category"])
+
+                    st.write(item["description"])
+
+                    st.markdown(
+                        f"[Image / Product Source]({item['source']})"
+                    )
+
+    else:
+        st.warning("No matching products found.")
+
+    st.divider()
+
+    st.caption(
+        "Images are displayed for educational and "
+        "illustrative purposes with source attribution."
+    )
+
 
 
 elif page == "Cost Estimator":

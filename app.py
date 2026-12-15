@@ -338,8 +338,7 @@ elif page == "Cost Estimator":
         )
 
 
-
-elif page == "Artisan Products":
+  elif page == "Artisan Products":
 
 elif page == "Artisan Products":
 

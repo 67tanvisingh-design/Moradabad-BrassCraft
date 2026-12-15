@@ -461,55 +461,84 @@ elif page == "Artisan Products":
 
 elif page == "Analytics Dashboard":
 
+    
+elif page == "Analytics Dashboard":
+
     import pandas as pd
 
     st.title("📊 Artisan Analytics Dashboard")
 
-    products = st.session_state.get(
-        "artisan_products", []
+    st.write(
+        "Explore product statistics and pricing "
+        "using saved artisan data."
     )
+
+    st.divider()
+
+    products = database.get_products()
 
     if products:
 
-        df = pd.DataFrame(products)
-
-        st.subheader("Product Statistics")
+        df = pd.DataFrame(
+            products,
+            columns=[
+                "ID",
+                "Product Name",
+                "Artisan Name",
+                "Category",
+                "Description",
+                "Price"
+            ]
+        )
 
         col1, col2, col3 = st.columns(3)
 
-        col1.metric("Total Products", len(df))
+        col1.metric(
+            "Total Products",
+            len(df)
+        )
 
         col2.metric(
             "Categories",
-            df["category"].nunique()
+            df["Category"].nunique()
         )
 
         col3.metric(
             "Average Price",
-            f"₹{df['price'].mean():,.2f}"
+            f"₹{df['Price'].mean():,.2f}"
         )
 
         st.divider()
 
         st.subheader("Products by Category")
 
-        st.bar_chart(df["category"].value_counts())
+        st.bar_chart(
+            df["Category"].value_counts()
+        )
+
+        st.divider()
 
         st.subheader("Product Price Comparison")
 
         st.bar_chart(
-            df.set_index("name")["price"]
+            df.set_index("Product Name")["Price"]
         )
 
-        st.subheader("Complete Product Data")
+        st.divider()
 
-        st.dataframe(df, use_container_width=True)
+        st.subheader("Complete Product Records")
+
+        st.dataframe(
+            df,
+            use_container_width=True
+        )
 
     else:
+
         st.info(
-            "Please add products in Artisan Products "
-            "to see your analytics."
+            "No products found in the database."
         )
+
 
 elif page == "About Moradabad":
     st.title("About Moradabad")

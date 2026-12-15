@@ -341,20 +341,18 @@ elif page == "Cost Estimator":
 
 elif page == "Artisan Products":
 
+elif page == "Artisan Products":
+
     st.title("🏺 Artisan Product Manager")
 
     st.write(
-        "Create and manage a digital catalogue "
-        "of handmade brassware products."
+        "Add and manage brassware products "
+        "using our permanent database."
     )
 
     st.divider()
 
-    # Initialize product storage
-    if "artisan_products" not in st.session_state:
-        st.session_state.artisan_products = []
-
-    st.subheader("➕ Add a New Product")
+    st.subheader("➕ Register a New Product")
 
     with st.form("product_form"):
 
@@ -390,73 +388,77 @@ elif page == "Artisan Products":
         )
 
         submitted = st.form_submit_button(
-            "Add Product"
+            "Save Product"
         )
 
         if submitted:
 
             if product_name.strip() and artisan_name.strip():
 
-                new_product = {
-                    "name": product_name,
-                    "artisan": artisan_name,
-                    "category": category,
-                    "description": description,
-                    "price": price
-                }
-
-                st.session_state.artisan_products.append(
-                    new_product
+                database.add_product(
+                    product_name,
+                    artisan_name,
+                    category,
+                    description,
+                    price
                 )
 
-                st.success("Product added successfully!")
+                st.success(
+                    "Product saved successfully!"
+                )
 
             else:
+
                 st.error(
-                    "Please enter both product name and artisan name."
+                    "Please enter the product name "
+                    "and artisan name."
                 )
 
     st.divider()
 
-    st.subheader("📦 Product Catalogue")
+    st.subheader("📦 Registered Products")
 
-    products = st.session_state.artisan_products
+    products = database.get_products()
 
     if products:
 
-        st.write(f"Total Products: {len(products)}")
+        st.write(
+            f"Total registered products: {len(products)}"
+        )
 
-        for index, product in enumerate(products):
+        for product in products:
 
             with st.container(border=True):
 
-                st.subheader(product["name"])
+                st.subheader(product[1])
 
                 st.caption(
-                    f"Category: {product['category']}"
+                    f"Product ID: {product[0]}"
                 )
 
                 st.write(
-                    f"Artisan: {product['artisan']}"
+                    f"Artisan: {product[2]}"
                 )
 
-                st.write(product["description"])
+                st.write(
+                    f"Category: {product[3]}"
+                )
+
+                st.write(
+                    product[4]
+                )
 
                 st.metric(
                     "Selling Price",
-                    f"₹{product['price']:,.2f}"
+                    f"₹{product[5]:,.2f}"
                 )
 
     else:
 
         st.info(
-            "No products added yet. Add your first product above!"
+            "No products registered yet."
         )
 
-    st.caption(
-        "Demo version: products are temporarily stored "
-        "during the active app session."
-    )
 
 
 elif page == "Analytics Dashboard":

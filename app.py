@@ -416,7 +416,32 @@ elif page == "Artisan Products":
 
     
     st.subheader("📦 Registered Products")
+    import pandas as pd
 
+    products = database.get_products()
+
+    if products:
+
+        backup_df = pd.DataFrame(
+            products,
+            columns=[
+                "Product ID",
+                "Product Name",
+                "Artisan Name",
+                "Category",
+                "Description",
+                "Selling Price"
+            ]
+        )
+
+        csv_data = backup_df.to_csv(index=False).encode("utf-8")
+
+        st.download_button(
+            label="⬇️ Download Product Backup",
+            data=csv_data,
+            file_name="moradabad_brasscraft_backup.csv",
+            mime="text/csv"
+        )
     products = database.get_products()
 
     if products:

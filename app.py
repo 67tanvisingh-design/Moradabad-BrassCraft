@@ -1,5 +1,6 @@
 
 import streamlit as st
+import database
 
 st.set_page_config(
     page_title="Moradabad BrassCraft",
@@ -7,7 +8,9 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
-
+# Initialize the database
+database
+.create_table()
 # Custom styling
 st.markdown("""
 <style>
